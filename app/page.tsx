@@ -125,6 +125,7 @@ export default function Home() {
                 height={224}
                 className='w-full h-full object-cover'
                 priority
+                loading='eager'
               />
             </div>
           </div>
@@ -174,6 +175,7 @@ export default function Home() {
                 width={288}
                 height={320}
                 className='w-full h-full object-cover object-top'
+                loading='eager'
               />
             </div>
           </div>
