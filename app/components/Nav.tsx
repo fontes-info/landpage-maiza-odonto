@@ -6,6 +6,13 @@ import { NAV_LINKS } from '../data';
 export default function Nav() {
   const [active, setActive] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setHasScrolled(window.scrollY > 10);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const ids = NAV_LINKS.map((l) => l.href.slice(1));
@@ -25,7 +32,11 @@ export default function Nav() {
   }, []);
 
   return (
-    <nav className='fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm'>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-transform duration-300 md:translate-y-0 ${
+        hasScrolled ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
       <div className='max-w-5xl mx-auto px-6 h-16 flex items-center justify-between'>
         {/* Logo */}
         <a

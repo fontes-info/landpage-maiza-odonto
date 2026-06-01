@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Nav from './components/Nav';
 import { NAV_LINKS } from './data';
+import AnimationsProvider from './components/AnimationsProvider';
 
 function ToothIcon({ className }: { className?: string }) {
   return (
@@ -89,6 +90,7 @@ export default function Home() {
   return (
     <>
       <Nav />
+      <AnimationsProvider />
 
       {/* ─── HERO ──────────────────────────────────────────────────── */}
       <section
@@ -112,7 +114,7 @@ export default function Home() {
           <ToothIcon className='absolute top-1/4 right-1/4 w-6 h-6 text-[#C09040] opacity-10 -rotate-45' />
         </div>
 
-        <div className='relative z-10 flex flex-col items-center text-center px-6 py-20'>
+        <div className='anim-hero relative z-10 flex flex-col items-center text-center px-6 py-20'>
           {/* Profile image with gold ring */}
           <div className='w-48 h-48 md:w-56 md:h-56 rounded-full p-1.5 bg-gradient-to-br from-[#C09040] via-[#D4B060] to-[#8B6820] shadow-2xl mb-8'>
             <div className='w-full h-full rounded-full overflow-hidden bg-gray-100'>
@@ -164,7 +166,7 @@ export default function Home() {
       <section id='sobre' className='bg-[#7B1D3A] py-20 md:py-28'>
         <div className='max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center'>
           {/* Photo */}
-          <div className='flex justify-center'>
+          <div className='anim-sobre-photo flex justify-center'>
             <div className='w-64 h-72 md:w-72 md:h-80 rounded-2xl overflow-hidden shadow-2xl border-2 border-[#C09040]/30'>
               <Image
                 src='/profile.webp'
@@ -177,7 +179,7 @@ export default function Home() {
           </div>
 
           {/* Text */}
-          <div>
+          <div className='anim-sobre-text'>
             <h2 className='text-3xl md:text-4xl font-bold text-[#C09040] uppercase tracking-[0.2em] mb-6'>
               Sobre
             </h2>
