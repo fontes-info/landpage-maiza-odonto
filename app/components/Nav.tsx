@@ -3,13 +3,16 @@
 import { useState, useEffect } from 'react';
 import { NAV_LINKS } from '../data';
 
+const WHATSAPP_URL =
+  'https://wa.me/5599981279660?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta!';
+
 export default function Nav() {
   const [active, setActive] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setHasScrolled(window.scrollY > 10);
+    const handleScroll = () => setHasScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -31,94 +34,95 @@ export default function Nav() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  const navLinks = NAV_LINKS.filter((l) => l.href !== '#contato');
+
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm transition-transform duration-300 md:translate-y-0 ${
-        hasScrolled ? 'translate-y-0' : '-translate-y-full'
-      }`}
-    >
-      <div className='max-w-5xl mx-auto px-6 h-16 flex items-center justify-between'>
+    <>
+      {/* Mobile full-screen overlay */}
+      {menuOpen && (
+        <div className='fixed inset-0 z-[200] bg-[#f7f4f0] flex flex-col items-center justify-center gap-10'>
+          <button
+            className='absolute top-6 right-8 text-3xl text-[#2b2b2b] bg-none border-none cursor-pointer'
+            onClick={() => setMenuOpen(false)}
+            aria-label='Fechar menu'
+          >
+            ✕
+          </button>
+          {NAV_LINKS.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              onClick={() => setMenuOpen(false)}
+              className='font-display text-[2rem] font-light text-[#2b2b2b] hover:text-[#c9a86c] transition-colors no-underline'
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      )}
+
+      <nav
+        className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between px-[5vw] py-5 transition-all duration-[400ms] ${
+          hasScrolled
+            ? 'bg-[rgba(247,244,240,0.92)] backdrop-blur-[14px] shadow-[0_1px_0_rgba(0,0,0,0.06)]'
+            : 'bg-transparent'
+        }`}
+      >
         {/* Logo */}
         <a
           href='#home'
-          className='text-[#7B1D3A] font-bold text-xl tracking-wider'
+          className='font-display text-[1.4rem] font-semibold tracking-[0.06em] text-[#2b2b2b] no-underline'
         >
-          M<span className='text-[#C09040]'>.</span>D
+          M<span className='text-[#c9a86c]'>.</span>D
         </a>
 
         {/* Desktop links */}
-        <div className='hidden md:flex gap-1 items-center'>
-          {NAV_LINKS.map(({ href, label }) => {
+        <ul className='hidden md:flex gap-10 list-none items-center'>
+          {navLinks.map(({ href, label }) => {
             const id = href.slice(1);
             return (
-              <a
-                key={href}
-                href={href}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                  active === id
-                    ? 'bg-[#C09040] text-white'
-                    : 'text-gray-600 hover:text-[#7B1D3A]'
-                }`}
-              >
-                {label}
-              </a>
+              <li key={href}>
+                <a
+                  href={href}
+                  className={`text-[0.82rem] font-medium tracking-[0.1em] uppercase no-underline transition-colors duration-200 ${
+                    active === id ? 'text-[#c9a86c]' : 'text-[#6b6560] hover:text-[#c9a86c]'
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
             );
           })}
-        </div>
+          <li>
+            <a
+              href={WHATSAPP_URL}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='bg-[#c9a86c] hover:bg-[#7b1d3a] text-white text-[0.78rem] font-medium tracking-[0.08em] uppercase px-5 py-2 rounded-full no-underline transition-all duration-200 hover:-translate-y-px'
+            >
+              Agendar Consulta
+            </a>
+          </li>
+        </ul>
 
         {/* Mobile hamburger */}
         <button
-          className='md:hidden p-2 text-[#7B1D3A]'
-          onClick={() => setMenuOpen((v) => !v)}
+          className='md:hidden flex flex-col gap-[5px] cursor-pointer bg-transparent border-none p-1'
+          onClick={() => setMenuOpen(true)}
           aria-label='Abrir menu'
         >
-          <svg
-            className='w-6 h-6'
-            fill='none'
-            stroke='currentColor'
-            viewBox='0 0 24 24'
-          >
-            {menuOpen ? (
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M6 18L18 6M6 6l12 12'
-              />
-            ) : (
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M4 6h16M4 12h16M4 18h16'
-              />
-            )}
-          </svg>
+          <span className='block w-6 h-[2px] bg-[#2b2b2b] rounded-sm' />
+          <span className='block w-6 h-[2px] bg-[#2b2b2b] rounded-sm' />
+          <span className='block w-6 h-[2px] bg-[#2b2b2b] rounded-sm' />
         </button>
-      </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className='md:hidden bg-white border-t border-gray-100 px-6 py-4 flex flex-col gap-2'>
-          {NAV_LINKS.map(({ href, label }) => {
-            const id = href.slice(1);
-            return (
-              <a
-                key={href}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                className={`px-4 py-2 rounded-full text-sm font-medium text-center transition-all ${
-                  active === id
-                    ? 'bg-[#C09040] text-white'
-                    : 'text-gray-600 hover:text-[#7B1D3A]'
-                }`}
-              >
-                {label}
-              </a>
-            );
-          })}
-        </div>
-      )}
-    </nav>
+      </nav>
+    </>
   );
 }

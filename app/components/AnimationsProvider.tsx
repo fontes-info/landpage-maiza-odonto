@@ -8,7 +8,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function AnimationsProvider() {
   useGSAP(() => {
-    // ── HERO — stagger entrance (sem scroll trigger) ──────────────
+    // ── HERO — stagger entrance ──────────────────────────────────
     gsap.fromTo(
       '#home .anim-hero > *',
       { y: 32, opacity: 0 },
@@ -22,7 +22,7 @@ export default function AnimationsProvider() {
       },
     );
 
-    // ── SOBRE — slide das laterais ────────────────────────────────
+    // ── SOBRE — slide from sides ─────────────────────────────────
     gsap.fromTo(
       '#sobre .anim-sobre-photo',
       { x: -64, opacity: 0 },
@@ -47,7 +47,7 @@ export default function AnimationsProvider() {
       },
     );
 
-    // ── ESPECIALIDADES — título + cards com stagger ───────────────
+    // ── ESPECIALIDADES — header + cards ──────────────────────────
     gsap.fromTo(
       '#especialidades h2',
       { y: 40, opacity: 0 },
@@ -76,7 +76,7 @@ export default function AnimationsProvider() {
       },
     );
 
-    // ── GALERIA — título + cards com stagger ──────────────────────
+    // ── RESULTADOS — title + gallery ─────────────────────────────
     gsap.fromTo(
       '#resultados h2',
       { y: 40, opacity: 0 },
@@ -105,7 +105,7 @@ export default function AnimationsProvider() {
       },
     );
 
-    // ── CONTATO — título + itens com stagger ──────────────────────
+    // ── CONTATO — title + contact cards ──────────────────────────
     gsap.fromTo(
       '#contato h2',
       { y: 40, opacity: 0 },
@@ -119,7 +119,7 @@ export default function AnimationsProvider() {
     );
 
     gsap.fromTo(
-      '#contato .gap-8 > div',
+      '#contato .anim-contact-items > *',
       { x: -32, opacity: 0 },
       {
         x: 0,
@@ -128,13 +128,13 @@ export default function AnimationsProvider() {
         ease: 'power3.out',
         stagger: 0.15,
         scrollTrigger: {
-          trigger: '#contato .gap-8',
+          trigger: '#contato .anim-contact-items',
           start: 'top 88%',
         },
       },
     );
 
-    // ── FOOTER — fade-in suave ─────────────────────────────────────
+    // ── FOOTER — fade in ─────────────────────────────────────────
     gsap.fromTo(
       'footer',
       { opacity: 0 },
